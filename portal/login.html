@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login | Rukn Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body>
+
+<main class="login-page">
+
+    <section class="login-brand">
+        <a href="../index.html" class="brand">
+            <span>RUKN</span> ANALYTICS
+        </a>
+
+        <div class="brand-message">
+            <p class="eyebrow">CLIENT WORKSPACE</p>
+            <h1>Your projects.<br>One organized space.</h1>
+            <p>
+                Access your project information, submit materials,
+                and stay informed throughout your engagement with Rukn Analytics.
+            </p>
+        </div>
+
+        <p class="brand-footer">DATA · TECHNOLOGY · DIGITAL SOLUTIONS</p>
+    </section>
+
+    <section class="login-panel">
+        <div class="login-card">
+
+            <p class="eyebrow">WELCOME BACK</p>
+            <h2>Client Login</h2>
+            <p class="login-description">
+                Sign in to access your Rukn project workspace.
+            </p>
+
+            <form id="login-form">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" id="login-button">
+                    Sign In
+                </button>
+
+                <p id="login-status" role="status"></p>
+            </form>
+
+            <button type="button" class="forgot-password" id="forgot-password">
+                Forgot your password?
+            </button>
+
+            <div class="login-divider"></div>
+
+            <p class="login-help">
+                Need access to your workspace?
+                <a href="mailto:contact@ruknanalytics.com">
+                    Contact Rukn Analytics
+                </a>
+            </p>
+
+            <a href="../index.html" class="back-link">
+                ← Return to Rukn Analytics
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/portal/supabase-config.js"></script>
+<script src="../js/portal/auth.js"></script>
+
+</body>
+</html>

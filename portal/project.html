@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Workspace | Rukn Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="dashboard-sidebar">
+        <a href="../index.html" class="brand">
+            <span>RUKN</span> ANALYTICS
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#projects" class="active">My Projects</a>
+            <a href="dashboard.html#requirements">Requirements</a>
+            <a href="dashboard.html#submissions">File Submissions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>RUKN ANALYTICS LLC</p>
+            <button id="logout-button">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <header class="dashboard-header project-page-header">
+            <div>
+                <p class="eyebrow">PROJECT WORKSPACE</p>
+                <h1 id="project-name">Loading project...</h1>
+                <p id="project-description"></p>
+            </div>
+            <span id="project-status" class="status-label"></span>
+        </header>
+
+        <section class="dashboard-section">
+            <p class="eyebrow">PROJECT ONBOARDING</p>
+            <h2>Required Materials</h2>
+            <p class="section-description">
+                Please review each requirement and submit the requested
+                materials. Your project may depend on receiving these items.
+            </p>
+
+            <div id="project-requirements" class="requirement-list">
+                Loading requirements...
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <p class="eyebrow">DOCUMENT CENTER</p>
+            <h2>Submit Project Materials</h2>
+
+            <form id="upload-form" class="admin-form">
+
+                <div class="form-field">
+                    <label for="requirement-select">What are you submitting?</label>
+                    <select id="requirement-select" required>
+                        <option value="">Select a requirement</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="project-file">Choose File</label>
+                    <input
+                        type="file"
+                        id="project-file"
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.webp,.txt"
+                        required
+                    >
+                    <small>Maximum file size: 10 MB. Accepted formats: PDF, Word, Excel, CSV, images, and TXT.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="submission-notes">Additional Notes (Optional)</label>
+                    <textarea
+                        id="submission-notes"
+                        placeholder="Add any instructions or context about this file..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" id="upload-button">
+                    Submit Materials
+                </button>
+
+                <p id="upload-status" role="status"></p>
+            </form>
+        </section>
+
+        <section class="dashboard-section">
+            <p class="eyebrow">SUBMISSION HISTORY</p>
+            <h2>Your Submitted Materials</h2>
+
+            <div id="project-submissions" class="submission-list">
+                Loading submissions...
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Rukn Analytics LLC · Data · Technology · Digital Solutions
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/portal/supabase-config.js"></script>
+    <script src="../js/portal/project.js"></script>
+
+</body>
+</html>

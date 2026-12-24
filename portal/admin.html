@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration | Rukn Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="dashboard-sidebar">
+        <a href="../index.html" class="brand">
+            <span>RUKN</span> ANALYTICS
+        </a>
+
+        <p class="sidebar-label">ADMINISTRATION</p>
+
+        <nav class="sidebar-nav">
+            <a href="admin.html" class="active">Overview</a>
+            <a href="#clients">Clients</a>
+            <a href="#projects">Projects</a>
+            <a href="#milestones">Project Milestones</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>RUKN ANALYTICS LLC</p>
+            <button id="logout-button">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">ADMINISTRATIVE WORKSPACE</p>
+                <h1>Rukn Operations</h1>
+                <p>Manage client relationships and project activity.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-stats">
+            <article class="stat-card">
+                <p>Total Clients</p>
+                <h2 id="client-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Total Projects</p>
+                <h2 id="project-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Pending Submissions</p>
+                <h2 id="pending-count">0</h2>
+            </article>
+        </section>
+
+        <section class="dashboard-section" id="clients">
+            <p class="eyebrow">RELATIONSHIPS</p>
+            <h2>Client Directory</h2>
+
+            <div id="admin-client-list" class="project-list">
+                Loading clients...
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="projects">
+            <p class="eyebrow">PROJECT MANAGEMENT</p>
+            <h2>Create a Project</h2>
+
+            <form id="create-project-form" class="admin-form">
+
+                <div class="form-field">
+                    <label for="project-name">Project Name</label>
+                    <input id="project-name" type="text" required
+                        placeholder="Example: Business Website Development">
+                </div>
+
+                <div class="form-field">
+                    <label for="project-client">Assign Client</label>
+                    <select id="project-client" required>
+                        <option value="">Loading clients...</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="project-service">Service Type</label>
+                    <select id="project-service" required>
+                        <option value="">Select a service</option>
+                        <option>Website Development</option>
+                        <option>Data Cleanup & Organization</option>
+                        <option>Dashboard Setup</option>
+                        <option>KPI Audit</option>
+                        <option>Business Automation</option>
+                        <option>Other / Consulting</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="project-description">Project Description</label>
+                    <textarea id="project-description" required
+                        placeholder="Describe the agreed project scope..."></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="project-due-date">Target Completion Date</label>
+                    <input id="project-due-date" type="date">
+                </div>
+
+                <button type="submit" id="create-project-button">
+                    Create Project & Assign Client
+                </button>
+
+                <p id="create-project-status" role="status"></p>
+            </form>
+        </section>
+
+        <section class="dashboard-section">
+            <p class="eyebrow">DELIVERY TRACKING</p>
+            <h2>All Projects</h2>
+
+            <div id="admin-project-list" class="project-list">
+                Loading projects...
+            </div>
+        </section>
+
+        <!-- PROJECT MILESTONE MANAGEMENT -->
+        <section class="dashboard-section" id="milestones">
+
+            <p class="eyebrow">PROJECT MANAGEMENT</p>
+            <h2>Project Milestones</h2>
+
+            <p class="section-description">
+                Organize project stages, assign target dates, and keep
+                clients informed about their progress.
+            </p>
+
+            <form id="milestone-form" class="admin-form">
+
+                <input type="hidden" id="milestone-id">
+
+                <div class="form-field">
+                    <label for="milestone-project">Select Project</label>
+                    <select id="milestone-project" required>
+                        <option value="">Choose a project</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="milestone-title">Milestone Title</label>
+                    <input
+                        type="text"
+                        id="milestone-title"
+                        placeholder="Example: Website Design"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="milestone-description">Description</label>
+                    <textarea
+                        id="milestone-description"
+                        placeholder="Describe this project stage..."
+                    ></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="milestone-start-date">Start Date</label>
+                    <input type="date" id="milestone-start-date">
+                </div>
+
+                <div class="form-field">
+                    <label for="milestone-due-date">Target Completion Date</label>
+                    <input type="date" id="milestone-due-date">
+                </div>
+
+                <div class="form-field">
+                    <label for="milestone-status">Status</label>
+                    <select id="milestone-status" required>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="milestone-order">Display Order</label>
+                    <input
+                        type="number"
+                        id="milestone-order"
+                        min="0"
+                        value="0"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="milestone-submit">
+                        Save Milestone
+                    </button>
+                    <button type="button" id="milestone-cancel" hidden>
+                        Cancel Editing
+                    </button>
+                </div>
+
+                <p id="milestone-form-status" role="status"></p>
+
+            </form>
+
+            <div class="milestone-management-list">
+                <h3>Existing Milestones</h3>
+
+                <div id="admin-milestone-list" class="project-list">
+                    Select a project to view its milestones.
+                </div>
+            </div>
+
+        </section>
+        <!-- END PROJECT MILESTONE MANAGEMENT -->
+
+    <section class="dashboard-section" id="submissions">
+        <p class="eyebrow">CLIENT DOCUMENTS</p>
+        <h2>Submission Review Center</h2>
+
+        <p class="section-description">
+            Review materials submitted by clients, download files,
+            approve documents, or request revisions.
+        </p>
+
+        <div id="admin-submission-list" class="submission-list">
+            Loading client submissions...
+        </div>
+    </section>
+
+
+        <p id="admin-status" role="status"></p>
+
+        <footer class="dashboard-footer">
+            Rukn Analytics LLC · Data · Technology · Digital Solutions
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/portal/supabase-config.js"></script>
+    <script src="../js/portal/admin.js"></script>
+
+</body>
+</html>

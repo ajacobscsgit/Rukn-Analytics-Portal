@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard | Rukn Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="dashboard-body">
+
+    <aside class="dashboard-sidebar">
+        <a href="../index.html" class="brand">
+            <span>RUKN</span> ANALYTICS
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="#projects">My Projects</a>
+            <a href="#requirements">Requirements</a>
+            <a href="#submissions">File Submissions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>RUKN ANALYTICS LLC</p>
+            <button id="logout-button">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">CLIENT WORKSPACE</p>
+                <h1>Welcome, <span id="client-name">Client</span></h1>
+                <p>Here is an overview of your projects and outstanding items.</p>
+            </div>
+
+            <div class="account-info" id="account-email"></div>
+        </header>
+
+        <section class="dashboard-stats">
+            <article class="stat-card">
+                <p>Active Projects</p>
+                <h2 id="active-project-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Outstanding Requirements</p>
+                <h2 id="outstanding-count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Submitted Files</p>
+                <h2 id="submitted-count">0</h2>
+            </article>
+        </section>
+
+        <section class="dashboard-section" id="projects">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR WORK</p>
+                    <h2>My Projects</h2>
+                </div>
+            </div>
+
+            <div id="project-list" class="project-list">
+                <p>Loading your projects...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="requirements">
+            <p class="eyebrow">NEXT STEPS</p>
+            <h2>Outstanding Requirements</h2>
+
+            <div id="requirement-list" class="requirement-list">
+                <p>Loading requirements...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section" id="submissions">
+            <p class="eyebrow">DOCUMENT CENTER</p>
+            <h2>Recent File Submissions</h2>
+
+            <div id="submission-list" class="submission-list">
+                <p>Loading submissions...</p>
+            </div>
+        </section>
+
+        <p id="dashboard-status" role="status"></p>
+
+        <footer class="dashboard-footer">
+            Rukn Analytics LLC · Data · Technology · Digital Solutions
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/portal/supabase-config.js"></script>
+    <script src="../js/portal/dashboard.js"></script>
+
+</body>
+</html>
